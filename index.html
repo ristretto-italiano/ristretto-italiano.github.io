@@ -125,7 +125,7 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
 .seg .on,.chips .on{background:var(--ink);color:var(--panel)}
 .chips{display:flex;position:relative;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;min-width:46px;min-height:44px;padding:0 13px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.chips button{flex:none;min-width:46px;min-height:44px;padding:0 13px;white-space:nowrap;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .chips button+button{margin-left:8px}
 .chips::after{content:"";flex:none;width:16px}
 .chips .on{border-color:var(--ink)}
@@ -160,13 +160,15 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
 .word{background:var(--card);border-radius:24px;padding:22px 18px 20px;text-align:center;box-shadow:0 2px 0 var(--line);flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:arrive .18s ease-out}
 .word>*{max-width:100%}
 .word>*+*{margin-top:14px}
-/* As large as the longest word allows: --long is its number of letters. The same for .gapline and in the pairs. */
-.big{font-size:2.5rem;font-size:min(2.5rem,calc((100vw - 72px)/(var(--long)*.64)));line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
-.big.l{font-size:2rem;font-size:min(2rem,calc((100vw - 72px)/(var(--long)*.64)))}
-.big.xl{font-size:1.625rem;font-size:min(1.625rem,calc((100vw - 72px)/(var(--long)*.64)))}
+/* As large as the longest word allows: --long is its number of letters, the last figure the width of a
+   letter with some to spare, because the letters of many phones are wider than those of this computer.
+   The same for .gapline and in the pairs. */
+.big{font-size:2.5rem;font-size:min(2.5rem,calc((100vw - 72px)/(var(--long)*.72)));line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+.big.l{font-size:2rem;font-size:min(2rem,calc((100vw - 72px)/(var(--long)*.72)))}
+.big.xl{font-size:1.625rem;font-size:min(1.625rem,calc((100vw - 72px)/(var(--long)*.72)))}
 .cue{font-size:1.25rem;font-size:min(1.25rem,10vw);font-weight:500;line-height:1.35}
-.gapline{font-size:1.6875rem;font-size:min(1.6875rem,calc((100vw - 72px)/(var(--long)*.6)));line-height:1.4;font-weight:600;text-wrap:balance}
-.gapline.l{font-size:1.4375rem;font-size:min(1.4375rem,calc((100vw - 72px)/(var(--long)*.6)))}
+.gapline{font-size:1.6875rem;font-size:min(1.6875rem,calc((100vw - 72px)/(var(--long)*.64)));line-height:1.4;font-weight:600;text-wrap:balance}
+.gapline.l{font-size:1.4375rem;font-size:min(1.4375rem,calc((100vw - 72px)/(var(--long)*.64)))}
 .hole{display:inline-block;min-width:92px;border-bottom:4px solid var(--red);height:1em;vertical-align:baseline}
 .tie{white-space:nowrap}
 .hole.full{display:inline;min-width:0;height:auto;border-color:var(--ok);color:var(--okink)}
@@ -205,8 +207,9 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
 .line.right .tile{background:var(--ok);border-color:var(--ok);color:#fff}
 .line.wrong .tile{background:var(--warnbg);border-color:var(--warn);color:var(--warnink)}
 
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(58px,1fr);gap:10px;flex:1 1 auto;max-height:484px;margin-top:auto!important;padding-top:14px;animation:arrive .18s ease-out}
-.duo .opt{font-size:1.0625rem;font-size:min(1.0625rem,calc((50vw - 41px)/(var(--long)*.62)));padding:6px 8px;transition:opacity .3s,background-color .12s,border-color .12s}
+/* Rows of equal height, but never lower than their text needs; not taller than the thumb likes. */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(min-content,1fr);gap:10px;flex:1 1 auto;max-height:30.25rem;margin-top:auto!important;padding-top:14px;animation:arrive .18s ease-out}
+.duo .opt{font-size:1.0625rem;font-size:min(1.0625rem,calc((50vw - 41px)/(var(--long)*.64)));padding:6px 8px;transition:opacity .3s,background-color .12s,border-color .12s}
 .duo .sel{border-color:var(--ink);background:var(--wall)}
 .duo .done{background:var(--okbg);border-color:var(--ok);color:var(--okink);opacity:.38;pointer-events:none}
 .duo .shake{animation:shake .28s ease-in-out;border-color:var(--warn);background:var(--warnbg);color:var(--warnink)}
@@ -361,15 +364,15 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
   .ques,.ques>*+*{margin-top:8px}
   .word{padding:12px 14px}
   .word>*+*{margin-top:8px}
-  .big{font-size:2rem;font-size:min(2rem,calc((100vw - 64px)/(var(--long)*.64)))}
-  .big.l{font-size:1.625rem;font-size:min(1.625rem,calc((100vw - 64px)/(var(--long)*.64)))}
-  .big.xl{font-size:1.25rem;font-size:min(1.25rem,calc((100vw - 64px)/(var(--long)*.64)))}
-  .gapline{font-size:1.375rem;font-size:min(1.375rem,calc((100vw - 64px)/(var(--long)*.6)))}
-  .gapline.l{font-size:1.1875rem;font-size:min(1.1875rem,calc((100vw - 64px)/(var(--long)*.6)))}
+  .big{font-size:2rem;font-size:min(2rem,calc((100vw - 64px)/(var(--long)*.72)))}
+  .big.l{font-size:1.625rem;font-size:min(1.625rem,calc((100vw - 64px)/(var(--long)*.72)))}
+  .big.xl{font-size:1.25rem;font-size:min(1.25rem,calc((100vw - 64px)/(var(--long)*.72)))}
+  .gapline{font-size:1.375rem;font-size:min(1.375rem,calc((100vw - 64px)/(var(--long)*.64)))}
+  .gapline.l{font-size:1.1875rem;font-size:min(1.1875rem,calc((100vw - 64px)/(var(--long)*.64)))}
   .cue{font-size:1.1875rem;font-size:min(1.1875rem,10vw)}
   .ear{width:76px;height:76px}
   .opt,.opts .opt{min-height:50px;font-size:1.0625rem;padding:4px 12px}
-  .duo{grid-auto-rows:minmax(50px,1fr);gap:8px;padding-top:8px}
+  .duo{gap:8px;padding-top:8px}
   .sheet{padding-top:14px;padding-bottom:12px}
   .sheet>*+*{margin-top:9px}
   .sheet .cta,.acts .cta{min-height:54px}
@@ -385,7 +388,7 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
   .ear{width:64px;height:64px}
   .opts{gap:6px}
   .opts .opt,.duo .opt{min-height:46px;padding-top:3px;padding-bottom:3px}
-  .duo{grid-auto-rows:minmax(46px,1fr);gap:6px}
+  .duo{gap:6px}
 }
 
 /* ---- tablets: the phone screens, not wider than is good for them ---- */
@@ -406,8 +409,9 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
 
 /* All ten lessons in one row. */
 @media (min-width:600px) and (max-width:899px) and (min-height:481px){
-  .chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:6px;margin:0}
+  .chips{display:grid;grid-auto-flow:column;grid-template-columns:max-content;grid-auto-columns:minmax(44px,1fr);gap:6px;margin:0}
   .chips button,.chips button+button{margin:0;padding:0 2px}
+  .chips button:first-child{padding:0 6px}
 }
 
 /* ---- laptops, and phones held sideways ---- */
@@ -444,7 +448,7 @@ button{cursor:pointer;border:0;background:none;padding:0;border-radius:0;-webkit
   .two .wallt{height:150px}
   .two .panel>*+*{margin-top:8px}
   .two .panel .chips{flex-wrap:nowrap;margin:4px -20px 0 -4px}
-  .duo{grid-auto-rows:minmax(44px,1fr);gap:6px}
+  .duo{gap:6px}
   .duo .opt{min-height:44px;padding:2px 8px}
 }
 /* Tall monitors: the practice stays a block in the middle, with its panel at its own lower edge. */
@@ -2083,10 +2087,11 @@ const DATA={"lessons":[{"level":"A1","n":1,"it":"Primi contatti","mk":"Позд�
   ['touchstart', 'mousedown'].forEach(kind => document.addEventListener(kind, () => root.classList.remove('typing'), {capture: true, passive: true}));
 
   /* The home screen stayed open over midnight: a new day, a new cup. A window on a laptop can be in
-     sight all the time; that somebody comes back to it shows only in the focus. */
+     sight all the time; that somebody comes back to it shows only in the focus. Often it is a click on
+     a button that brings the focus, so the screen changes only after that click. */
   const newDay = () => { if (view === 'home' && shownDay !== stamp(new Date())) show('home'); };
   document.addEventListener('visibilitychange', guard(() => { if (document.hidden) quietNow(); else newDay(); }));
-  window.addEventListener('focus', guard(newDay));
+  window.addEventListener('focus', () => setTimeout(guard(() => { if (!$('#about')) newDay(); }), 400));
 
   /* The same app is open twice: take over what was learned in the other window, or that everything was
      erased there. A practice or result that is open here goes on. */
